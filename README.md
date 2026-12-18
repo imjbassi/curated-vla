@@ -34,8 +34,8 @@ Quality detectors target four failure modes: **truncation**, **idle time**, **fl
 |---|---|---|---|
 | 0 | 1 | Environment works, published SmolVLA LIBERO numbers reproduced, compute estimated | ✅ [report](docs/phase0.md): 72.2% avg, matches community reproduction; paper's 87.3% not reached |
 | 1 | 2–3 | Data audited, quality detectors validated | ✅ [report](docs/phase1.md): idle and failure-judge filters validated (failure judge held-out AUROC 0.93); truncation/flailing/spike did not |
-| 2 | 4–5 | Baseline model pretrained, post-trained, benchmarked | 🔶 training pipeline verified: `smolvla_base` control through our pipeline = 71.5% vs 72.2% target ([design](docs/phase2_design.md)); baseline pretraining next |
-| 3 | 6–8 | Curated vs random results | ⏳ |
+| 2 | 4–5 | Baseline model pretrained, post-trained, benchmarked | 🔶 training pipeline verified: `smolvla_base` control through our pipeline = 71.5% vs 72.2% target ([design](docs/phase2_design.md)); baseline is Phase 3's first run (condition A), started 2026-10-09 |
+| 3 | 6–8 | Curated vs random results | 🔶 [run log](docs/phase3_log.md): A vs B, 3 seeds each; first run (A, seed 1000) started 2026-10-09 |
 | 4 | 9–10 | Per-filter ablations and dose-response | ⏳ |
 | 5 | 11–12 | Repo, preprint, model + label release, video | ⏳ |
 
