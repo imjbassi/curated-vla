@@ -39,9 +39,10 @@ for suite in "${SUITES[@]}"; do
             continue
         fi
         for attempt in 1 2; do
-            TASK_IDS="[$task_id]" bash "$HERE/eval_libero.sh" "$POLICY" "$SEED" "$suite" 10 "${EXTRA[@]}" \
+            # Name the result directory here, so the one checked is the one this attempt wrote.
+            run="$CVLA_HOME/outputs/eval/$(basename "$POLICY")${TAG:+_$TAG}_seed${SEED}_$(date +%Y%m%d-%H%M%S)/"
+            EVAL_OUT="${run%/}" TASK_IDS="[$task_id]" bash "$HERE/eval_libero.sh" "$POLICY" "$SEED" "$suite" 10 "${EXTRA[@]}" \
                 > /dev/null 2>&1
-            run="$(ls -td "$CVLA_HOME"/outputs/eval/*/ | head -1)"
             if has_result "$run"; then
                 printf "%s\t%s\t%s\n" "$suite" "$task_id" "$run" >> "$MANIFEST"
                 echo "done: $suite task $task_id -> $run"
@@ -56,3 +57,19 @@ done
 source "$CVLA_HOME/venv/bin/activate"
 mapfile -t RUNS < <(cut -f3 "$MANIFEST")
 python "$HERE/summarize.py" "${RUNS[@]}" | tee "$CVLA_HOME/outputs/eval/summary_${NAME}_seed${SEED}.txt"
+status=$?
+
+# A task with no result after both attempts is missing from the manifest: the table above
+# then covers fewer episodes. Fail so the caller does not take it for the full protocol
+# (a rerun resumes the missing tasks).
+missing=()
+for suite in "${SUITES[@]}"; do
+    for task_id in 0 1 2 3 4 5 6 7 8 9; do
+        grep -qP "^${suite}\t${task_id}\t" "$MANIFEST" || missing+=("$suite/$task_id")
+    done
+done
+if [ ${#missing[@]} -gt 0 ]; then
+    echo "INCOMPLETE: ${#missing[@]} task(s) without a result: ${missing[*]}" >&2
+    exit 1
+fi
+exit $status

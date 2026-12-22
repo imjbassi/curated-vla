@@ -9,8 +9,8 @@ can disagree for sub-datasets whose main camera was overridden). Output:
 
 Existing files are skipped, so the export is resumable.
 
-Usage:
-    python scripts/frames_from_pool.py ~/cvla/pool/index_all.pkl --video-root ~/cvla/pool_video --out ~/cvla/frames
+Usage (from the repo root, which has to be on the import path):
+    PYTHONPATH=. python scripts/frames_from_pool.py ~/cvla/pool/index_all.pkl --video-root ~/cvla/pool_video --out ~/cvla/frames
 """
 
 from __future__ import annotations

@@ -37,7 +37,7 @@ source "$CVLA_HOME/venv/bin/activate"
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 
 RUN_NAME="$(basename "$POLICY")${TAG:+_$TAG}_seed${SEED}_$(date +%Y%m%d-%H%M%S)"
-OUT="$CVLA_HOME/outputs/eval/$RUN_NAME"
+OUT="${EVAL_OUT:-$CVLA_HOME/outputs/eval/$RUN_NAME}"  # EVAL_OUT: caller-chosen result directory
 mkdir -p "$OUT"
 
 lerobot-eval \

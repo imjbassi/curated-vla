@@ -87,7 +87,7 @@ def build(out: Path, names: list[str] | None = None) -> None:
     for src in SOURCES:
         if names and src.name not in names:
             continue
-        root = Path(snapshot_download(src.repo_id, repo_type="dataset", allow_patterns=["*meta/*", "meta/*"]))
+        root = Path(snapshot_download(src.repo_id, repo_type="dataset", allow_patterns=["*meta/*", "meta/*", "*/data/*.parquet", "data/*.parquet"]))
         for ds_root in find_datasets(root):
             subset = str(ds_root.relative_to(root)) if ds_root != root else ""
             if (src.name, subset) in NO_VIDEO_SUBSETS:

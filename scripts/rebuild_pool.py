@@ -9,8 +9,8 @@ already downloaded files and already transcoded outputs are skipped.
 Written when the original pool_video (and its raw downloads) were lost with a failing
 drive; the rebuilt files are byte-for-byte the same inputs, transcoded the same way.
 
-Usage:
-    python scripts/rebuild_pool.py ~/cvla/pool/index_all.pkl --out ~/cvla/pool_video [--sources ...] [--workers 16]
+Usage (from the repo root, which has to be on the import path):
+    PYTHONPATH=. python scripts/rebuild_pool.py ~/cvla/pool/index_all.pkl --out ~/cvla/pool_video [--sources ...] [--workers 16]
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ from pretrain.transcode import video_files
 
 
 def fetch(repo_id: str, revision: str, rel: str) -> tuple[str, str | None]:
+    err = None
     for attempt in range(5):
         try:
             hf_hub_download(repo_id, rel, repo_type="dataset", revision=revision)
@@ -40,6 +41,7 @@ def fetch(repo_id: str, revision: str, rel: str) -> tuple[str, str | None]:
         except HfHubHTTPError as e:
             if e.response is not None and e.response.status_code == 404:
                 return rel, "404"
+            err = f"{type(e).__name__}: {str(e)[:100]}"
             time.sleep(10 * (attempt + 1))
         except Exception as e:  # transient network errors
             err = f"{type(e).__name__}: {str(e)[:100]}"

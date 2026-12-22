@@ -87,7 +87,7 @@ flowchart LR
 - **Truncation, flailing and spike detectors did not validate.** The labeler saw almost none of the problems they flag (1 truncation in 200; no flailing or glitches), and their flags do not predict failure. They will not be used as filters as-is.
 - **The VLM failure judge went from weak to validated.** First + last frames gave AUROC 0.69; 8 frames from across the episode raised it to 0.84 (Qwen3-VL-8B, 4-bit), with frame count mattering more than model size. Because that choice was made on the same labels, the configuration was fixed in advance and checked on **100 fresh, randomly drawn episodes: AUROC 0.93 (95% CI 0.82–1.00)**. Only 9 of those episodes failed (6 from fmb), so the lower bound is the safer number.
 
-Full details: [docs/phase1.md](docs/phase1.md). Labels: [labels/phase1/](labels/phase1/) (200-episode pass), [labels/phase1_idle/](labels/phase1_idle/) (idle pass) and [labels/phase1_completion/](labels/phase1_completion/) (held-out failure-judge check).
+Full details: [docs/phase1.md](docs/phase1.md). Labels: [labels/phase1/](labels/phase1/) (200-episode pass), [labels/phase1_idle/](labels/phase1_idle/) (idle pass) and [labels/phase1_completion/](labels/phase1_completion/) (held-out failure-judge check). The committed folders hold the labels and the sample key as `sample_key.csv`; the scripts read the `sample_key.parquet` and `clips/*.mp4` that the sampling step writes, and those are not in git (videos are too large), so rerunning validation needs a label folder regenerated with the sampling scripts.
 
 ## Layout
 

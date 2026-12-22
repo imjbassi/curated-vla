@@ -4,8 +4,8 @@ Files go to the Hugging Face cache inside WSL, whose disk lives on D: (see
 docs/phase0.md), so the ~550 GB of video does not touch C:. Resumable: re-running
 skips files already downloaded.
 
-Usage:
-    python scripts/download_pool.py [SOURCE ...] [--workers 8]
+Usage (from the repo root, which has to be on the import path):
+    PYTHONPATH=. python scripts/download_pool.py [SOURCE ...] [--workers 8]
 """
 
 from __future__ import annotations
